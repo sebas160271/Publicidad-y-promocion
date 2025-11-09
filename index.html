@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>[Tu Marca] — Servicios & Tienda</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#00d1c1; /* acento moderno */
+    --accent-2:#ff6fb5;
+    --muted:#9aa7b2;
+    --glass: rgba(255,255,255,0.03);
+    --radius:14px;
+    --transition:300ms cubic-bezier(.2,.9,.3,1);
+    font-family: Inter, -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  /* Reset */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body,#app{height:100%}
+  body{
+    background: linear-gradient(180deg, #071125 0%, #081428 60%);
+    color:#e6eef6;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.4;
+    padding:28px;
+  }
+
+  /* Container */
+  .container{max-width:1150px;margin:0 auto;padding:28px;background:transparent}
+
+  /* Header */
+  header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .brand .logo {
+    width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:700;color:#021826;box-shadow:0 6px 18px rgba(0,0,0,0.5);
+  }
+  .brand h1{font-size:18px;letter-spacing:0.2px}
+  nav{display:flex;gap:12px;align-items:center}
+  nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14px}
+  nav a:hover{color:var(--accent);background:rgba(255,255,255,0.02);transform:translateY(-2px);transition:var(--transition)}
+
+  /* Hero */
+  .hero{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    padding:28px;border-radius:var(--radius);backdrop-filter: blur(6px);
+    display:grid;grid-template-columns:1fr 420px;gap:20px;align-items:center;margin-bottom:22px;
+  }
+  .hero h2{font-size:28px;margin-bottom:10px}
+  .hero p{color:var(--muted);margin-bottom:16px}
+  .cta-row{display:flex;gap:10px}
+  .btn{
+    padding:12px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:600;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04121a;box-shadow:0 8px 30px rgba(0,0,0,0.45);
+    transition:var(--transition)
+  }
+  .btn.alt{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent-2)}
+  .btn:hover{transform:translateY(-4px)}
+
+  /* Quick features */
+  .features{display:flex;gap:12px;margin-top:10px}
+  .feature{background:var(--glass);padding:12px;border-radius:12px;flex:1;text-align:center}
+  .feature strong{display:block;font-size:18px}
+
+  /* Products / Gallery */
+  .section-title{margin:18px 0 10px;font-size:20px}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .product{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);
+    transition:transform 250ms ease, box-shadow 250ms ease;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .product:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(2,8,20,0.6)}
+  .product .img{height:160px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));overflow:hidden}
+  .product h3{font-size:16px}
+  .price{font-weight:700;color:var(--accent)}
+  .actions{display:flex;gap:8px}
+  .ghost{padding:8px 10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);cursor:pointer}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .service{padding:14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+
+  /* Contact */
+  .contact{display:grid;grid-template-columns:1fr 360px;gap:16px;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent)}
+  .input, textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+  textarea{min-height:120px;resize:vertical}
+
+  /* Footer */
+  footer{margin-top:22px;color:var(--muted);text-align:center;padding:18px 0;font-size:13px}
+
+  /* Small screens */
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr; padding:18px}
+    .contact{grid-template-columns:1fr}
+  }
+
+  /* Simple animations */
+  .fade-up{opacity:0;transform:translateY(10px);animation:fadeUp .7s forwards}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+
+  /* Floating cart / quick */
+  .quick-cart{
+    position:fixed;right:20px;bottom:20px;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px;border-radius:12px;color:#021826;font-weight:700;cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5)
+  }
+
+  /* micro interactions for product imgs */
+  .product svg{width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+  <header class="fade-up" style="animation-delay:.05s">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">TM</div>
+      <div>
+        <h1>[Tu Marca]</h1>
+        <div style="font-size:12px;color:var(--muted)">Soluciones, productos y confianza</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Tienda</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero fade-up" style="animation-delay:.1s">
+    <div>
+      <h2>Impulsa tu negocio con soluciones profesionales</h2>
+      <p>Diseñamos, promovemos y vendemos — todo en un mismo lugar. Servicios empresariales y tienda con productos seleccionados para tu empresa.</p>
+      <div class="cta-row">
+        <button class="btn" onclick="scrollToSection('galeria')">Ver productos</button>
+        <button class="btn alt" onclick="scrollToSection('servicios')">Ver servicios</button>
+      </div>
+
+      <div class="features" style="margin-top:14px">
+        <div class="feature"><small class="muted">Envío</small><strong>Rápido</strong></div>
+        <div class="feature"><small class="muted">Soporte</small><strong>24/7</strong></div>
+        <div class="feature"><small class="muted">Garantía</small><strong>Calidad</strong></div>
+      </div>
+    </div>
+
+    <div aria-hidden="true">
+      <!-- Imagen hero: ilustración SVG que siempre carga -->
+      <svg width="100%" height="340" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1">
+            <stop offset="0" stop-color="#00d1c1"/>
+            <stop offset="1" stop-color="#ff6fb5"/>
+          </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" rx="18" fill="url(#g1)" opacity="0.12"/>
+        <g transform="translate(20,20)">
+          <rect x="10" y="10" width="260" height="120" rx="12" fill="#071428" opacity="0.6"/>
+          <rect x="40" y="40" width="200" height="80" rx="8" fill="#0b1220" stroke="#071125" />
+          <circle cx="330" cy="90" r="70" fill="#071125" opacity="0.6"/>
+          <g transform="translate(300,50)">
+            <rect x="0" y="0" width="80" height="80" rx="12" fill="url(#g1)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servicios" class="fade-up" style="animation-delay:.15s">
+    <h2 class="section-title">Servicios empresariales</h2>
+    <div class="services">
+      <div class="service">
+        <h3>Marketing digital</h3>
+        <p class="muted">Estrategias de anuncios, redes sociales y embudos de ventas para atraer clientes.</p>
+        <div style="margin-top:8px"><button class="ghost" onclick="contact('Marketing digital')">Solicitar</button></div>
+      </div>
+      <div class="service">
+        <h3>Diseño y branding</h3>
+        <p class="muted">Identidad visual, logos, packaging y anuncios enfocados en conversión.</p>
+        <div style="margin-top:8px"><button class="ghost" onclick="contact('Branding')">Solicitar</button></div>
+      </div>
+      <div class="service">
+        <h3>Tienda online</h3>
+        <p class="muted">Implementación de tienda, pasarelas de pago y logística para ventas reales.</p>
+        <div style="margin-top:8px"><button class="ghost" onclick="contact('Tienda online')">Solicitar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY / SHOP -->
+  <section id="galeria" class="fade-up" style="animation-delay:.18s;margin-top:18px">
+    <h2 class="section-title">Tienda — Productos destacados</h2>
+    <div class="products-grid" id="products">
+      <!-- Productos creados vía JS inyectado -->
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto" class="fade-up" style="animation-delay:.20s;margin-top:18px">
+    <h2 class="section-title">Contacto</h2>
+    <div class="contact">
+      <div>
+        <p class="muted">¿Tienes preguntas? Completa el formulario y te contactamos en menos de 24h.</p>
+        <form id="contactForm" onsubmit="sendContact(event)">
+          <input class="input" id="name" placeholder="Nombre completo" required />
+          <input class="input" id="email" type="email" placeholder="Correo electrónico" required style="margin-top:10px"/>
+          <textarea id="message" placeholder="Mensaje / Solicitud" style="margin-top:10px"></textarea>
+          <div style="margin-top:10px;display:flex;gap:10px">
+            <button class="btn" type="submit">Enviar mensaje</button>
+            <button type="button" class="btn alt" onclick="contact('Interes general')">Llamarme</button>
+          </div>
+        </form>
+      </div>
+
+      <aside style="padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);">
+        <h4>Información</h4>
+        <p class="muted">Tel: +57 300 000 0000<br>Correo: contacto@tumarca.com</p>
+        <div style="margin-top:12px">
+          <strong>Horario</strong>
+          <div class="muted">Lun - Vie, 9:00 - 18:00</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> [Tu Marca] — Todos los derechos reservados.
+  </footer>
+
+  <div class="quick-cart" id="cartBtn" onclick="toggleCart()" title="Ver carrito">Carrito (0)</div>
+</div>
+
+<script>
+  /* Datos de ejemplo: edítalos por tus productos reales */
+  const productsData = [
+    { id:1, title: "Chaqueta Urbana", price:"$79.99", subtitle:"Ropa - Estilo juvenil"},
+    { id:2, title: "Zapatillas Pro", price:"$99.50", subtitle:"Calzado - Confort"},
+    { id:3, title: "Auriculares X", price:"$59.00", subtitle:"Tecnología - Audio"},
+    { id:4, title: "Reloj Smart", price:"$129.00", subtitle:"Tecnología - Wearable"},
+    { id:5, title: "Camiseta Classic", price:"$29.90", subtitle:"Ropa - Básicos"},
+    { id:6, title: "Mochila Urban", price:"$49.90", subtitle:"Accesorios - Resistente"}
+  ];
+
+  /* Rellena la grilla de productos con placeholders SVG (para que siempre se vean las imágenes) */
+  const productsEl = document.getElementById('products');
+  productsData.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'product fade-up';
+    card.style.animationDelay = (0.22 + idx*0.04) + 's';
+    card.innerHTML = `
+      <div class="img" aria-hidden="true">
+        ${svgPlaceholder(p.title)}
+      </div>
+      <div>
+        <h3>${p.title}</h3>
+        <div style="color:var(--muted);font-size:13px">${p.subtitle}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+          <div class="price">${p.price}</div>
+          <div class="actions">
+            <button class="ghost" onclick="viewProduct(${p.id})">Ver</button>
+            <button class="btn" onclick="addToCart(${p.id})">Comprar</button>
+          </div>
+        </div>
+      </div>
+    `;
+    productsEl.appendChild(card);
+  });
+
+  function svgPlaceholder(title){
+    const short = title.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+    return `
+      <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}">
+        <defs>
+          <linearGradient id="pg" x1="0" x2="1">
+            <stop offset="0" stop-color="#00d1c1"/>
+            <stop offset="1" stop-color="#ff6fb5"/>
+          </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" rx="8" fill="#071428"/>
+        <rect x="16" y="16" width="368" height="168" rx="8" fill="url(#pg)" opacity="0.12"/>
+        <g transform="translate(24,36)">
+          <rect x="0" y="0" width="152" height="120" rx="8" fill="#071428" opacity="0.5"/>
+          <rect x="170" y="0" width="174" height="120" rx="8" fill="#071428" opacity="0.2"/>
+        </g>
+        <circle cx="60" cy="170" r="36" fill="url(#pg)"/>
+        <text x="60" y="176" text-anchor="middle" font-size="26" font-weight="700" fill="#081827">${short}</text>
+      </svg>
+    `;
+  }
+
+  /* Carrito simple en memoria */
+  const cart = [];
+  function addToCart(id){
+    const p = productsData.find(x=>x.id===id);
+    cart.push(p);
+    updateCartBtn();
+    alert(`${p.title} agregado al carrito`);
+  }
+  function updateCartBtn(){
+    const btn = document.getElementById('cartBtn');
+    btn.textContent = `Carrito (${cart.length})`;
+  }
+  function toggleCart(){
+    if(cart.length===0) return alert('El carrito está vacío');
+    const list = cart.map((c,i)=>`${i+1}. ${c.title} — ${c.price}`).join('\\n');
+    const total = cart.reduce((s,p)=>s+parseFloat((p.price+'').replace(/[^0-9\\.]/g,'')),0).toFixed(2);
+    alert(`Artículos:\\n${list}\\n\\nTotal aproximado: $${total}`);
+  }
+
+  function contact(topic){
+    document.getElementById('message').value = `Interesado en: ${topic}`;
+    document.getElementById('name').focus();
+    window.scrollTo({top: document.getElementById('contacto').offsetTop - 30, behavior:'smooth'});
+  }
+
+  function viewProduct(id){
+    const p = productsData.find(x=>x.id===id);
+    alert(`${p.title}\\n\\n${p.subtitle}\\nPrecio: ${p.price}`);
+  }
+
+  function sendContact(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('message').value.trim();
+    if(!name || !email || !msg) return alert('Completa todos los campos');
+    // Aquí normalmente enviarías a tu backend. Simulamos envío:
+    alert('Gracias, ' + name + '. Tu mensaje fue enviado correctamente. Nos contactaremos pronto.');
+    e.target.reset();
+  }
+
+  function scrollToSection(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    window.scrollTo({top: el.offsetTop - 10, behavior:'smooth'});
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Animaciones: agrega clase 'fade-up' ya definida en CSS para aparición suave (ya aplicado en elementos)
+  window.addEventListener('load', ()=> {
+    document.querySelectorAll('.fade-up').forEach((el,i)=> el.style.animationDelay = (i*0.06)+'s');
+  });
+</script>
+</body>
+  </html>
